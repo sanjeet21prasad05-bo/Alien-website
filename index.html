@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALIAN ARCHIVE </title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --green: #b5ff42;
+      --cyan: #65f9e8;
+      --dark: #050807;
+      --panel: #0a1210;
+      --muted: #7d9388;
+      --red: #ff4545;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, #11251c 0%, #050807 50%),
+        var(--dark);
+      color: #e6f2eb;
+      font-family: Consolas, "Courier New", monospace;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: .13;
+      background: repeating-linear-gradient(transparent 0px,
+          transparent 3px,
+          #000 4px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 7%;
+      background: #050807ed;
+      border-bottom: 1px solid #24432f;
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 11px;
+      color: #a9bcb1;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .status {
+      color: var(--red);
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .dot {
+      display: inline-block;
+      height: 7px;
+      width: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      margin-right: 6px;
+      box-shadow: 0 0 10px var(--red);
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: .25;
+      }
+    }
+
+    .hero {
+      min-height: 85vh;
+      padding: 90px 8% 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 100px);
+      line-height: .95;
+      letter-spacing: -5px;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: var(--green);
+      text-shadow: 0 0 35px #9cff4140;
+    }
+
+    .hero p {
+      color: #9bafa4;
+      max-width: 480px;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 19px;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: #081006;
+      font: inherit;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 25px #b5ff4240;
+      transform: translateY(-2px);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .alien-art {
+      flex: 0 0 320px;
+      height: 390px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse, #24452b70, transparent 65%);
+    }
+
+    .orbit {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 1px solid #b5ff4230;
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .orbit.two {
+      width: 230px;
+      height: 340px;
+      transform: rotate(50deg);
+      border-color: #65f9e840;
+      animation-duration: 12s;
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .alien-head {
+      width: 180px;
+      height: 245px;
+      position: relative;
+      border-radius: 48% 48% 42% 42%;
+      background: linear-gradient(135deg, #9abf7d, #243f2d 55%, #0b160e);
+      box-shadow: inset -15px -10px 30px #0009,
+        0 0 55px #9dff3c22;
+      transform: rotate(-4deg);
+    }
+
+    .alien-head::before,
+    .alien-head::after {
+      content: "";
+      position: absolute;
+      top: 92px;
+      width: 65px;
+      height: 36px;
+      background: #030807;
+      border-radius: 70% 30% 65% 35%;
+      box-shadow: 0 0 15px #7cff4c;
+    }
+
+    .alien-head::before {
+      left: 17px;
+      transform: rotate(12deg);
+    }
+
+    .alien-head::after {
+      right: 17px;
+      transform: rotate(-12deg) scaleX(-1);
+    }
+
+    .alien-neck {
+      position: absolute;
+      width: 70px;
+      height: 55px;
+      bottom: -24px;
+      left: 55px;
+      background: #314d34;
+      z-index: -1;
+    }
+
+    .alien-caption {
+      position: absolute;
+      bottom: 0;
+      font-size: 10px;
+      color: var(--green);
+      letter-spacing: 2px;
+    }
+
+    .ticker {
+      padding: 13px 0;
+      background: #b5ff42;
+      color: #081006;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .ticker div {
+      display: inline-block;
+      animation: ticker 24s linear infinite;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(100vw);
+      }
+
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-label {
+      color: var(--green);
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 43px);
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin-bottom: 35px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      padding: 25px;
+      min-height: 230px;
+      border: 1px solid #20352a;
+      background: linear-gradient(145deg, #101b14, #070b09);
+      position: relative;
+      transition: .3s;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #0005;
+    }
+
+    .card .number {
+      color: #64786a;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .card .symbol {
+      font-size: 36px;
+      margin: 25px 0 18px;
+      filter: drop-shadow(0 0 10px #aaff4440);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--green);
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #91a498;
+      line-height: 1.8;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--red);
+      border: 1px solid #682b2b;
+      padding: 5px 8px;
+      font-size: 9px;
+      letter-spacing: 1px;
+    }
+
+    .signal-section {
+      background: #080e0b;
+      border-top: 1px solid #1c3023;
+      border-bottom: 1px solid #1c3023;
+    }
+
+    .signal-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .terminal {
+      border: 1px solid #31533a;
+      background: #030604;
+      padding: 25px;
+      min-height: 280px;
+      box-shadow: 0 0 30px #aaff4108;
+    }
+
+    .terminal-top {
+      display: flex;
+      justify-content: space-between;
+      color: var(--green);
+      font-size: 10px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #203727;
+    }
+
+    .wave {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 20px 0;
+    }
+
+    .wave i {
+      display: block;
+      width: 4px;
+      height: var(--h);
+      background: var(--green);
+      box-shadow: 0 0 8px #b5ff4270;
+      animation: pulse .8s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+    }
+
+    @keyframes pulse {
+      from {
+        transform: scaleY(.25);
+        opacity: .45;
+      }
+
+      to {
+        transform: scaleY(1);
+        opacity: 1;
+      }
+    }
+
+    .terminal p {
+      color: #9ab29f;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .terminal p span {
+      color: var(--green);
+    }
+
+    .readout {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .readout strong {
+      color: var(--cyan);
+    }
+
+    .mission {
+      border: 1px solid #293e30;
+      padding: 30px;
+      background: #0b120d;
+    }
+
+    .mission h3 {
+      color: var(--green);
+      font-size: 19px;
+      margin-bottom: 15px;
+    }
+
+    .mission p {
+      color: #9aada1;
+      font-size: 12px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .mission .btn {
+      width: 100%;
+    }
+
+    #response {
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+
+    .log {
+      border-top: 1px solid #24392a;
+    }
+
+    .log-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 110px;
+      gap: 15px;
+      padding: 20px 10px;
+      border-bottom: 1px solid #1a2a20;
+      font-size: 12px;
+      align-items: center;
+    }
+
+    .log-row span:first-child {
+      color: var(--green);
+    }
+
+    .log-row span:nth-child(2) {
+      color: #a4b5a9;
+    }
+
+    .log-row span:last-child {
+      color: var(--red);
+      text-align: right;
+      font-size: 10px;
+    }
+
+    .warning {
+      border: 1px solid #64352c;
+      background: #1b0d0b;
+      padding: 25px;
+      margin-top: 30px;
+      color: #ffb2a1;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    footer {
+      border-top: 1px solid #223529;
+      padding: 35px 8%;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: #667a6d;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    footer strong {
+      color: var(--green);
+    }
+
+    @media (max-width: 850px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 70px;
+      }
+
+      .alien-art {
+        align-self: center;
+        width: 100%;
+        flex-basis: 350px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .signal-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      .log-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+      }
+
+      .log-row span:last-child {
+        text-align: left;
+      }
+
+      .alien-art {
+        transform: scale(.88);
+        transform-origin: left center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#" class="logo">VOID<span>/</span>SIGNAL</a>
+
+    <nav>
+      <a href="#archive">ALIEN FILES</a>
+      <a href="#signal">SIGNAL LAB</a>
+      <a href="#incidents">UFO LOGS</a>
+      <a href="#mission">CONTACT</a>
+    </nav>
+
+    <div class="status"><i class="dot"></i> CLASSIFIED ACCESS</div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">EXTRATERRESTRIAL INTELLIGENCE DIVISION</div>
+
+        <h1>THE VOID<br><span>SIGNAL.</span></h1>
+
+        <p>
+          Somewhere beyond the stars, something is watching.
+          Strange transmissions have been detected. Unknown objects
+          are entering our atmosphere. The archive is now open.
+        </p>
+
+        <div class="buttons">
+          <a href="#archive" class="btn">OPEN SECRET FILES ↗</a>
+          <a href="#signal" class="btn secondary">DECODE SIGNAL</a>
+        </div>
+      </div>
+
+      <div class="alien-art" aria-label="Stylized alien illustration">
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+        <div class="alien-head">
+          <div class="alien-neck"></div>
+        </div>
+        <div class="alien-caption">ENTITY UNKNOWN // 001</div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div>
+        ⚠ UNKNOWN TRANSMISSION DETECTED &nbsp; /// &nbsp;
+        DO NOT RESPOND TO UNIDENTIFIED SIGNALS &nbsp; /// &nbsp;
+        SECTOR 07 UNDER OBSERVATION &nbsp; /// &nbsp;
+        THEY MAY ALREADY BE HERE &nbsp; /// &nbsp;
+      </div>
+    </div>
+
+    <section id="archive">
+      <div class="section-label">01 // CLASSIFIED DATABASE</div>
+      <h2>Unknown Entity Archive</h2>
+      <p class="section-intro">
+        Fictional case files from unexplained encounters, strange
+        lifeforms and signals beyond Earth. Every entry is a mystery.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="number">FILE #001 // ENTITY</div>
+          <div class="symbol">👽</div>
+          <h3>The Observer</h3>
+          <p>A tall, silent figure reportedly seen near isolated research stations. Its origin remains unknown.</p>
+          <div class="tag">THREAT: UNKNOWN</div>
+          
+        </article>
+
+        <article class="card">
+          <div class="number">FILE #002 // CRAFT</div>
+          <div class="symbol">🛸</div>
+          <h3>Phantom Vessel</h3>
+          <p>A silent craft appears on radar and vanishes before visual confirmation can be obtained.</p>
+          <div class="tag">TRACKING LOST</div>
+        </article>
+
+        <article class="card">
+          <div class="number">FILE #003 // SIGNAL</div>
+          <div class="symbol">⌁</div>
+          <h3>The Whisper</h3>
+          <p>A repeating pattern recorded in deep space. The sequence appears to change after each recording.</p>
+          <div class="tag">SIGNAL UNDECIPHERED</div>
+        </article>
+
+        <article class="card">
+          <div class="number">FILE #004 // PLANET</div>
+          <div class="symbol">🪐</div>
+          <h3>Planet Nox-9</h3>
+          <p>A fictional exoplanet covered in permanent darkness, with unexplained energy readings beneath its surface.
+          </p>
+          <div class="tag">NO ENTRY</div>
+        </article>
+
+        <article class="card">
+          <div class="number">FILE #005 // SPECIMEN</div>
+          <div class="symbol">◉</div>
+          <h3>Subject Zero</h3>
+          <p>An unidentified biological sample stored inside a sealed fictional containment chamber.</p>
+          <div class="tag">CONTAINMENT ACTIVE</div>
+        </article>
+
+        <article class="card">
+          <div class="number">FILE #006 // ANOMALY</div>
+          <div class="symbol">⟁</div>
+          <h3>The Red Zone</h3>
+          <p>A region where instruments fail and clocks report inconsistent readings. Investigation suspended.</p>
+          <div class="tag">ACCESS RESTRICTED</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="signal-section" id="signal">
+      <div class="signal-layout">
+        <div>
+          <div class="section-label">02 // DEEP SPACE LISTENING POST</div>
+          <h2>Something is<br>calling us.</h2>
+          <p class="section-intro">
+            A fictional signal has been detected at an unknown frequency.
+            Activate the simulation to generate a mysterious transmission.
+          </p>
+
+          <div class="terminal">
+            <div class="terminal-top">
+              <span>RX_TERMINAL_09</span>
+              <span>LISTENING...</span>
+            </div>
+
+            <div class="wave" id="wave"></div>
+
+            <p>
+              <span>FREQUENCY:</span> 1420.00 MHz<br>
+              <span>SOURCE:</span> UNKNOWN<br>
+              <span>ORIGIN:</span> DEEP SPACE<br>
+              <span>STATUS:</span> <span id="signalStatus">STANDBY</span>
+            </p>
+
+            <div class="readout">
+              <span>ENCRYPTION: <strong>UNKNOWN</strong></span>
+              <span>INTENSITY: <strong id="intensity">--</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mission" id="mission">
+          <div class="section-label">INTERACTIVE SIMULATION</div>
+          <h3>First Contact Protocol</h3>
+          <p>
+            A strange signal is coming from beyond the known star map.
+            Your task is to decode the message. This is a fictional
+            browser-based experience, not a real radio receiver.
+          </p>
+
+          <button class="btn" id="decodeBtn" onclick="decodeSignal()">
+            INITIATE DECODING →
+          </button>
+
+          <div id="response" aria-live="polite">
+            SYSTEM READY. AWAITING COMMAND...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="incidents">
+      <div class="section-label">03 // INCIDENT DATABASE</div>
+      <h2>Unexplained Encounters</h2>
+      <p class="section-intro">
+        Fictional incident records from the edge of the unknown.
+        These entries are part of the website's horror storyline.
+      </p>
+
+      <div class="log">
+        <div class="log-row">
+          <span>CASE 07-A</span>
+          <span>Three lights over a deserted desert station</span>
+          <span>UNRESOLVED</span>
+        </div>
+
+        <div class="log-row">
+          <span>CASE 12-X</span>
+          <span>Unknown voice detected on a disconnected radio</span>
+          <span>RESTRICTED</span>
+        </div>
+
+        <div class="log-row">
+          <span>CASE 19-B</span>
+          <span>A shadow appears in an empty observation room</span>
+          <span>NO EXPLANATION</span>
+        </div>
+
+        <div class="log-row">
+          <span>CASE 31-Q</span>
+          <span>Repeated coordinates point to an uncharted region</span>
+          <span>UNDER REVIEW</span>
+        </div>
+      </div>
+
+      <div class="warning">
+        <strong>⚠ ARCHIVE WARNING</strong><br>
+        All case files and encounters on this website are fictional.
+        In the story, unauthorized access to the archive is prohibited.
+        Continue exploring at your own discretion.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>VOID/SIGNAL</strong> — EXTRATERRESTRIAL ARCHIVE</div>
+    <div>FICTIONAL SCI-FI HORROR EXPERIENCE</div>
+    <div>© 2099 // SECTOR UNKNOWN</div>
+  </footer>
+
+  <script>
+    const wave = document.getElementById("wave");
+
+    for (let i = 0; i < 64; i++) {
+      const bar = document.createElement("i");
+      const height = Math.floor(Math.random() * 75) + 8;
+
+      bar.style.setProperty("--h", height + "px");
+      bar.style.setProperty("--d", (Math.random() * 0.8) + "s");
+      wave.appendChild(bar);
+    }
+
+    let decoding = false;
+
+    function decodeSignal() {
+      if (decoding) return;
+
+      decoding = true;
+
+      const button = document.getElementById("decodeBtn");
+      const response = document.getElementById("response");
+      const status = document.getElementById("signalStatus");
+      const intensity = document.getElementById("intensity");
+
+      button.disabled = true;
+      button.textContent = "DECODING TRANSMISSION...";
+      button.style.opacity = ".6";
+
+      status.textContent = "SIGNAL LOCKED";
+      intensity.textContent = "97.4%";
+      response.textContent = "Scanning unknown transmission";
+
+      let dots = 0;
+
+      const scan = setInterval(() => {
+        dots = (dots + 1) % 4;
+        response.textContent = "Scanning unknown transmission" + ".".repeat(dots);
+      }, 400);
+
+      setTimeout(() => {
+        clearInterval(scan);
+
+        const messages = [
+          "MESSAGE DECODED: WE HAVE BEEN LISTENING.",
+          "WARNING: SIGNAL ORIGIN IS CLOSER THAN EXPECTED.",
+          "TRANSMISSION ENDS WITH A REPEATING UNKNOWN PATTERN.",
+          "FINAL MESSAGE: DO NOT LOOK BEHIND YOU."
+        ];
+
+        response.innerHTML = "";
+
+        messages.forEach((message, index) => {
+          setTimeout(() => {
+            const line = document.createElement("p");
+            line.style.marginBottom = "8px";
+            line.textContent = "> " + message;
+            response.appendChild(line);
+          }, index * 700);
+        });
+
+        status.textContent = "DECODE COMPLETE";
+        button.disabled = false;
+        button.textContent = "REPEAT TRANSMISSION ↻";
+        button.style.opacity = "1";
+        decoding = false;
+      }, 1800);
+    }
+  </script>
+
+</body>
+
+</html>
